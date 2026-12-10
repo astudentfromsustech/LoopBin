@@ -4,6 +4,15 @@ title: LoopBin
 type: software
 license: MIT
 repository-code: "https://github.com/astudentfromsustech/LoopBin"
+version: v1.0.0
+date-released: "2026-12-10"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25070713
+    description: "Archived snapshot of version v1.0.0 on Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25070712
+    description: "Concept DOI representing all versions; always resolves to the latest"
 authors:
   - given-names: Yajie
     family-names: Zhu

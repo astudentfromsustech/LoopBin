@@ -1,5 +1,7 @@
 # LoopBin
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070712.svg)](https://doi.org/10.5281/zenodo.25070712)
+
 LoopBin is an unsupervised neural network — adapted from the **Variational Deep Embedding (VaDE)** model —
 that **clusters chromatin loops** by their genome-interaction (Micro-C) and protein-binding (CUT&Tag /
 ChIP-seq) profiles. It embeds each loop's Micro-C contact map together with its mark signal into a latent
@@ -132,6 +134,9 @@ Output: `example/run_output/.../all_clusters.pdf`. See **`example/README.md`** f
 Zhu Y, Yin P, Papantonis A, Barbieri M. *LoopBin – a VaDE-based neural network for
 chromatin loop classification.* Cell Reports Methods (accepted, in press, 2026). Full
 citation (volume/DOI) will be added once assigned. See [`CITATION.cff`](CITATION.cff).
+
+Software archived on Zenodo: [10.5281/zenodo.25070712](https://doi.org/10.5281/zenodo.25070712)
+(concept DOI, always resolves to the latest version).
 
 ## License
 
