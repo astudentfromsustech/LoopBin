@@ -75,16 +75,13 @@ loopbin merge -k 2,3 -d out/merged_log_data.npy -u merged/ -p CTCF,H3K27ac,H3K27
 
 ## Reproducibility — `-s/--seed`, `-t/--threads`
 
-VaDE training is seed-sensitive. LoopBin makes a run **reproducible**: at a fixed seed the result is
-**bit-identical** (every RNG is seeded — including the pretrain autoencoder — and TensorFlow deterministic
-ops are enabled).
+VaDE training is seed-sensitive, but **bit-identical at a fixed seed** (every RNG seeded, TensorFlow
+deterministic ops on). `-s/--seed N` (flag > `$LOOPBIN_SEED` > default 73) sets the seed;
+`-t/--threads N` (flag > `$LOOPBIN_THREADS` > default 16) sets CPU threads and must stay **fixed**
+across `pretrain` and `train`.
 
-- `-s/--seed N` — random seed. Precedence: flag > `$LOOPBIN_SEED` > built-in default 73. (The example pins `-s 1`.)
-- `-t/--threads N` — CPU threads. Precedence: flag > `$LOOPBIN_THREADS` > 16. Reproducibility holds at any
-  **fixed** thread count — keep it the same across `pretrain` and `train`.
-
-> The *effective* cluster count is stochastic across **different** seeds (the paper's runs return 5–7 even at
-> a fixed `-num`). Run a few seeds and keep a clean draw.
+> The *effective* cluster count still varies **across different seeds** (5–7 at a fixed `-num` in
+> the paper's runs) — run a few seeds and keep a clean draw.
 
 The mESC seed-sweep, consensus clustering across seeds, and the per-cluster downstream analysis
 (BED-PE export, ChromHMM state enrichment, the Hsieh et al. 2020 Fig 3E comparison) are documented
