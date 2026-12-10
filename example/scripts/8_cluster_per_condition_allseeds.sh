@@ -4,16 +4,16 @@
 # 12 runs (6 seeds x 2 conds), throttled to <=3 concurrent (box-overload lesson). Detached-safe.
 set -uo pipefail
 
-ROOT=/media/desk16/tly2104/ypf/projects_7_loopbin
-LB=$ROOT/LoopBin
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+LB=$(cd "$SCRIPT_DIR/../.." && pwd)              # repo root (…/LoopBin)
 DIR=$LB/example/run_seedsweep_num7ep2000
 PROT=CTCF,H3K27ac,H3K27me3,SMC1A
 SEEDS="73 1 2 3 4 5"
 CONDS="control degron"
 MAXJOBS=3
 
-source /media/desk16/tly2104/miniforge3/etc/profile.d/conda.sh
-conda activate loopbin
+command -v loopbin >/dev/null 2>&1 || python -c "import loopbin" 2>/dev/null || \
+  { echo "ERROR: activate the LoopBin env first (conda activate loopbin)"; exit 1; }
 die(){ echo "ERROR: $*" >&2; exit 1; }
 [ -d "$DIR/02_process" ] || die "no $DIR/02_process symlink"
 
@@ -25,7 +25,7 @@ for s in $SEEDS; do
     od="$DIR/seed$s/05_cluster/$cond"; mkdir -p "$od"
     echo "[$(date +%H:%M:%S)]  launch seed$s/$cond"
     ( TF_NUM_INTRAOP_THREADS=6 TF_NUM_INTEROP_THREADS=2 OMP_NUM_THREADS=6 \
-      python "$LB/main.py" -f cluster -d "$DIR/02_process/$cond/log_data.npy" -m "$DIR/seed$s/" -u "$od/" -p "$PROT" \
+      python "$LB/main.py" cluster -d "$DIR/02_process/$cond/log_data.npy" -m "$DIR/seed$s/" -u "$od/" -p "$PROT" \
       > "$od/cluster.log" 2>&1 ) &
   done
 done

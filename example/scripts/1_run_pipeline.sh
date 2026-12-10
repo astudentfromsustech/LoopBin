@@ -81,7 +81,7 @@ for cond in control degron; do
   pg=$OUT/01_preprocess/$cond; mkdir -p "$pg"; declare -n BW="BW_$cond"
   for name in CTCF SMC1A H3K27ac H3K27me3; do
     bw=${BW[$name]}; [ -f "$EX/$bw" ] || die "missing bigwig $EX/$bw (run 0_download_GSE178593.sh)"
-    python "$LB/main.py" -f preprocess -b "$EX/$bw" -g "$pg/" -n "$name" -res "$RES" -cs "$CHROM_SIZES" || die "preprocess $cond/$name"
+    python "$LB/main.py" preprocess -b "$EX/$bw" -g "$pg/" -n "$name" -res "$RES" -cs "$CHROM_SIZES" || die "preprocess $cond/$name"
   done
 done
 
@@ -91,26 +91,26 @@ for cond in control degron; do
   loops=$EX/${cond}_loops_labeled.bedpe
   [ -s "$loops" ] || die "missing loop file $loops (see README — supply the loop calls)"
   po=$OUT/02_process/$cond; mkdir -p "$po"
-  python "$LB/main.py" -f process -l "$loops" -c "$EX/${MCOOL[$cond]}" -g "$OUT/01_preprocess/$cond/" -p "$PROT" -r "$NCPU" -u "$po" -res "$RES" || die "process $cond"
+  python "$LB/main.py" process -l "$loops" -c "$EX/${MCOOL[$cond]}" -g "$OUT/01_preprocess/$cond/" -p "$PROT" -r "$NCPU" -u "$po" -res "$RES" || die "process $cond"
 done
 
 # ---- STEP 3: normalize (merge control + degron) ----
 echo "===== STEP 3: normalize ====="
-python "$LB/main.py" -f normalize -e control,degron -u "$OUT/02_process/" || die "normalize"
+python "$LB/main.py" normalize -e control,degron -u "$OUT/02_process/" || die "normalize"
 
 # ---- STEP 4: pretrain AE ----
 echo "===== STEP 4: pretrain ====="; mkdir -p "$OUT/03_pretrain"
-python "$LB/main.py" -f pretrain -d "$OUT/02_process/merged_log_data.npy" -u "$OUT/03_pretrain/" || die "pretrain"
+python "$LB/main.py" pretrain -d "$OUT/02_process/merged_log_data.npy" -u "$OUT/03_pretrain/" || die "pretrain"
 
 # ---- STEP 5: train VaDE (seed via LOOPBIN_SEED; default 1) ----
 echo "===== STEP 5: train (num=$NCLUST ep=$EPOCHS seed=$LOOPBIN_SEED) ====="; mkdir -p "$OUT/04_train"
-python "$LB/main.py" -f train -num "$NCLUST" -d "$OUT/02_process/merged_log_data.npy" -if_pre True -pre "$OUT/03_pretrain/" -ep "$EPOCHS" -u "$OUT/04_train/" -p "$PROT" || die "train"
+python "$LB/main.py" train -num "$NCLUST" -d "$OUT/02_process/merged_log_data.npy" -if_pre True -pre "$OUT/03_pretrain/" -ep "$EPOCHS" -u "$OUT/04_train/" -p "$PROT" || die "train"
 
 # ---- STEP 6: cluster (per condition) ----
 echo "===== STEP 6: cluster ====="
 for cond in control degron; do
   co=$OUT/05_cluster/$cond; mkdir -p "$co"
-  python "$LB/main.py" -f cluster -d "$OUT/02_process/$cond/log_data.npy" -m "$OUT/04_train/" -u "$co/" -p "$PROT" || die "cluster $cond"
+  python "$LB/main.py" cluster -d "$OUT/02_process/$cond/log_data.npy" -m "$OUT/04_train/" -u "$co/" -p "$PROT" || die "cluster $cond"
 done
 
 echo "===== DONE — Fig-1D-style figures: $OUT/05_cluster/{control,degron}/all_clusters.pdf ====="

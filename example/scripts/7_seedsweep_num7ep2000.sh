@@ -5,16 +5,16 @@
 # seed 73 is re-run here as a determinism check vs run_output/04_train_num7_ep2000 (TF_DETERMINISTIC_OPS off).
 set -uo pipefail
 
-ROOT=/media/desk16/tly2104/ypf/projects_7_loopbin
-LB=$ROOT/LoopBin
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+LB=$(cd "$SCRIPT_DIR/../.." && pwd)              # repo root (…/LoopBin)
 RUN=$LB/example/run_output
 DIR=$LB/example/run_seedsweep_num7ep2000
 PROT=CTCF,H3K27ac,H3K27me3,SMC1A
 NCLUST=7; EPOCHS=2000
 SEEDS="73 1 2 3 4 5"
 
-source /media/desk16/tly2104/miniforge3/etc/profile.d/conda.sh
-conda activate loopbin
+command -v loopbin >/dev/null 2>&1 || python -c "import loopbin" 2>/dev/null || \
+  { echo "ERROR: activate the LoopBin env first (conda activate loopbin)"; exit 1; }
 die(){ echo "ERROR: $*" >&2; exit 1; }
 
 # tagged dir + symlinks (reuse processed data + the existing lr=0.002 AE)
@@ -30,7 +30,7 @@ for s in $SEEDS; do
   od="$DIR/seed$s"; mkdir -p "$od"
   echo "[$(date +%H:%M:%S)]  launch seed=$s -> $od (log: $od/train.log)"
   TF_NUM_INTRAOP_THREADS=6 TF_NUM_INTEROP_THREADS=2 OMP_NUM_THREADS=6 LOOPBIN_SEED=$s \
-    python "$LB/main.py" -f train -num "$NCLUST" -d "$DIR/02_process/merged_log_data.npy" \
+    python "$LB/main.py" train -num "$NCLUST" -d "$DIR/02_process/merged_log_data.npy" \
     -if_pre True -pre "$DIR/03_pretrain/" -ep "$EPOCHS" -u "$od/" -p "$PROT" \
     > "$od/train.log" 2>&1 &
 done
