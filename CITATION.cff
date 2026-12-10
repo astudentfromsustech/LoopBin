@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use LoopBin, please cite it as below."
+title: LoopBin
+type: software
+license: MIT
+repository-code: "https://github.com/astudentfromsustech/LoopBin"
+authors:
+  - given-names: Yajie
+    family-names: Zhu
+    email: yajie.zhu@med.uni-goettingen.de
+  - given-names: Alexis
+    family-names: Bel
+  - given-names: Pengfei
+    family-names: Yin
+    email: pengfei.yin@med.uni-goettingen.de
+  - given-names: Mariano
+    family-names: Barbieri
+    email: mariano.barbieri@med.uni-goettingen.de
+  - given-names: Argyris
+    family-names: Papantonis
+    email: argyris.papantonis@med.uni-goettingen.de
+preferred-citation:
+  type: article
+  title: "LoopBin - a VaDE-based neural network for chromatin loop classification"
+  journal: "Cell Reports Methods"
+  status: in-press
+  notes: "Manuscript CR-METHODS-D-26-00048, accepted 2026. Full citation (volume/DOI) to be added once assigned by the publisher."
+  authors:
+    - given-names: Yajie
+      family-names: Zhu
+    - given-names: Alexis
+      family-names: Bel
+    - given-names: Pengfei
+      family-names: Yin
+    - given-names: Mariano
+      family-names: Barbieri
+    - given-names: Argyris
+      family-names: Papantonis

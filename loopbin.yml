@@ -242,4 +242,3 @@ dependencies:
       - werkzeug==2.2.3
       - wrapt==1.12.1
       - xarray==0.20.2
-prefix: /usr/users/yzhu1/.conda/envs/loophigh
