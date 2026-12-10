@@ -65,13 +65,39 @@ loopbin merge -k 2,3 -d out/merged_log_data.npy -u merged/ -p CTCF,H3K27ac,H3K27
 
 | command | role | key flags |
 |---|---|---|
-| `preprocess` | bigWig → bedgraph | `-b -n -g -res -cs` |
-| `process` | loops+mcool+marks → npy | `-l -c -g -p -r -u -res` |
+| `preprocess` | bigWig → bedgraph | `-b -n -g -cs [-res]` |
+| `process` | loops+mcool+marks → npy | `-l -c -g -u [-p] [-r] [-res]` |
 | `normalize` | merge + co-normalize conditions | `-e -u` |
-| `pretrain` | pretrain the autoencoder | `-d -u -s -t` |
-| `train` | train VaDE + cluster | `-num -d -ep -pre -if_pre -u -p -s -t` |
-| `cluster` | predict with a trained model | `-d -m -u -p` |
-| `merge` | merge small clusters | `-d -u -k -p` |
+| `pretrain` | pretrain the autoencoder | `-d -u [-s] [-t]` |
+| `train` | train VaDE + cluster | `-d -u [-num] [-ep] [-pre] [-if_pre] [-p] [-s] [-t]` |
+| `cluster` | predict with a trained model | `-d -m -u [-p]` |
+| `merge` | merge small clusters | `-d -u -k [-p]` |
+
+Bare flags are required; `[-flag]` has a working default, listed once below instead of
+per-command:
+
+| flag | meaning | default |
+|---|---|---|
+| `-b` | bigWig file | *(required)* |
+| `-n` | mark name, e.g. `CTCF` | *(required)* |
+| `-g` | bedgraph folder — output in `preprocess`, input in `process` | *(required)* |
+| `-l` | loop `.bedpe` file | *(required)* |
+| `-c` | `.mcool` matrix file | *(required)* |
+| `-u` | output folder | *(required)* |
+| `-d` | input data `.npy` file | *(required)* |
+| `-m` | trained-model folder, from `train` | *(required)* |
+| `-k` | cluster IDs to merge, e.g. `2,3` | *(required)* |
+| `-e` | condition names to merge, e.g. `control,degron` | *(required)* |
+| `-cs`/`--chrom-sizes` | chrom.sizes file | *(required — no genome fallback)* |
+| `-p` | marks, comma-separated | `CTCF,H3K27ac,H3K27me3,SMC1A` |
+| `-r` | CPU threads (`preprocess`/`process`) | `1` |
+| `-res`/`--resolution` | resolution, bp | `10000` |
+| `-num` | number of clusters (GMM components) | `10` |
+| `-ep` | training epochs | `1000` |
+| `-pre` | pretrained-AE folder, from `pretrain` | none |
+| `-if_pre` | initialize from `-pre`? (`True`/`False`) | `True` |
+| `-s`/`--seed` | random seed — see [Reproducibility](#reproducibility---s--seed--t--threads) | `73` |
+| `-t`/`--threads` | CPU threads (`pretrain`/`train`) | `16` |
 
 ## Reproducibility — `-s/--seed`, `-t/--threads`
 
