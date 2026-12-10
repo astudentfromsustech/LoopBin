@@ -301,7 +301,3 @@ citation (volume/DOI) will be added once assigned. See [`CITATION.cff`](CITATION
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
-
-## Authors
-
-Yajie Zhu, Pengfei Yin, Argyris Papantonis, Mariano Barbieri.
