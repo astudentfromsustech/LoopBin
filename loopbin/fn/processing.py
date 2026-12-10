@@ -26,7 +26,7 @@ from .preprocess import res_suffix
 RESOLUTION = 10000
 
 # Chromosome list for processing; set by process() from the input mcool (cooler chromnames),
-# so the genome is not hardcoded. None until process() runs -> list_chrom() falls back to mm10.
+# so the genome is not hardcoded. None until process() runs -> list_chrom() raises.
 CHROMS = None
 
 #  Setting variables
@@ -76,15 +76,14 @@ def log_max_min_normalize(arr):
 
 def list_chrom():
     """
-    Create a list of chromosome names.
+    Return the chromosome names, as set by process() from the input mcool.
 
-    Returns:
-        list: A list of chromosome names.
+    Raises:
+        RuntimeError: if called before process() has set CHROMS.
     """
-    if CHROMS:                              # set by process() from the mcool's chromnames
-        return list(CHROMS)
-    chromosomes = ["chr" + str(i) for i in range(1, 20)] + ["chrX"]   # mm10 fallback
-    return chromosomes
+    if CHROMS is None:
+        raise RuntimeError("list_chrom() called before process() set CHROMS")
+    return list(CHROMS)
 
 
 def calcualte_submatrix_region_with_loop_midpoint(midpoint):
