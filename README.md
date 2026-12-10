@@ -294,7 +294,7 @@ Output: `example/run_output/.../all_clusters.pdf`. See **`example/README.md`** f
 
 ## Citation
 
-Zhu Y, Bel A, Yin P, Barbieri M, Papantonis A. *LoopBin – a VaDE-based neural network for
+Zhu Y, Yin P, Papantonis A, Barbieri M. *LoopBin – a VaDE-based neural network for
 chromatin loop classification.* Cell Reports Methods (accepted, in press, 2026). Full
 citation (volume/DOI) will be added once assigned. See [`CITATION.cff`](CITATION.cff).
 
@@ -304,4 +304,4 @@ MIT — see [`LICENSE`](LICENSE).
 
 ## Authors
 
-Yajie Zhu, Alexis Bel, Pengfei Yin, Mariano Barbieri, Argyris Papantonis.
+Yajie Zhu, Pengfei Yin, Argyris Papantonis, Mariano Barbieri.
